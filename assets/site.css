@@ -8,7 +8,6 @@
   --line: rgba(20, 20, 19, 0.1);
   --accent: #e8457a;
   --accent-ink: #fff;
-  --system-blue: #007aff; /* Apple systemBlue */
   --glow-a: #ffd6ec;
   --glow-b: #cdeefe;
   --glow-c: #fff1b8;
@@ -32,7 +31,6 @@
     --muted: #a6a39b;
     --line: rgba(243, 241, 236, 0.12);
     --accent: #ff6b98;
-    --system-blue: #0a84ff;
     --glow-a: #4a2238;
     --glow-b: #173a4a;
     --glow-c: #3d3418;
@@ -48,7 +46,6 @@
   --muted: #a6a39b;
   --line: rgba(243, 241, 236, 0.12);
   --accent: #ff6b98;
-  --system-blue: #0a84ff;
   --glow-a: #4a2238;
   --glow-b: #173a4a;
   --glow-c: #3d3418;
@@ -99,6 +96,7 @@ p { margin: 0; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; align-items: center; font-size: 0.95rem; }
 .nav-links a { text-decoration: none; color: var(--muted); }
 .nav-links a:hover { color: var(--ink); }
+.nav-links .btn, .nav-links .btn:hover { color: var(--bg); }
 .nav-links .hide-sm { display: none; }
 @media (max-width: 479px) { .nav-links { gap: 14px; } .nav-links .hide-xs { display: none; } }
 @media (min-width: 760px) { .nav-links .hide-sm { display: inline; } }
@@ -106,10 +104,9 @@ p { margin: 0; }
 /* ---------- Buttons ---------- */
 .btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 600 1rem/1 var(--text); text-decoration: none; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
 .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-lift); }
-.btn svg { width: 20px; height: 20px; }
 .btn-sm { padding: 9px 14px; font-size: 0.9rem; }
-.nav .btn { background: var(--system-blue); color: #fff; }
 .meta { color: var(--muted); font-size: 0.92rem; }
+.plans-cta { margin-top: 28px; }
 .meta span { white-space: nowrap; } /* wrap between items, never inside one */
 /* Founder byline, styled like a social media byline. */
 .byline { display: flex; align-items: center; gap: 12px; }
@@ -121,7 +118,7 @@ p { margin: 0; }
 .hero { position: relative; padding: 56px 0 24px; overflow: hidden; }
 .hero .wrap { position: relative; z-index: 1; }
 .hero-copy { display: grid; gap: 22px; justify-items: start; max-width: 760px; }
-.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
 
 /* ---------- Devices ---------- */
 .devices { position: relative; margin: 56px auto 0; max-width: 980px; padding-bottom: 6%; }
@@ -163,7 +160,21 @@ section { position: relative; }
 .scene-draw img { left: -2.08cqw; top: -10.36cqw; width: 94.08cqw; --b: 2.76cqw; border-radius: 0 0 2.88cqw 0; }
 .scene-write img { left: 30.20cqw; top: 7.00cqw; width: 39.60cqw; --b: 1.26cqw; border-radius: 5.40cqw 5.40cqw 0 0; }
 .scene-style img { left: -11.16cqw; top: 8.00cqw; width: 100.16cqw; --b: 5.52cqw; border-radius: 0 5.76cqw 0 0; }
-.scene-hello img { left: 8.00cqw; top: 9.50cqw; width: 115.00cqw; --b: 3.45cqw; border-radius: 3.60cqw 0 0 0; }
+/* Clean Up, drawn rather than captured: the same cards scattered, then on the grid.
+   Each messy card is the tidy grid cell plus its own nudge and tilt (--t), so
+   rows and order visibly match between the two boards. */
+.scene-cleanup { display: flex; align-items: center; justify-content: center; }
+.mini-board { --b: 1.1cqw; flex: none; width: 41cqw; padding: 2.2cqw 2cqw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.7cqw 1.3cqw; background: #f2f2f7; border-radius: 1.6cqw; box-shadow: 0 0 0 var(--b) #0d0d0f, 0 0 0 calc(var(--b) + 2px) #c9c8c4, var(--shadow-lift); }
+.mini-board i { position: relative; aspect-ratio: 3 / 2; border-radius: 0.5cqw; background: var(--k); box-shadow: 0 0.2cqw 0.6cqw rgba(0, 0, 0, 0.14); transform: var(--t, none); }
+.mini-board i::before, .mini-board i::after { content: ""; position: absolute; left: 14%; height: 8%; border-radius: 99px; background: rgba(29, 28, 26, 0.4); }
+.mini-board i::before { top: 30%; width: 64%; }
+.mini-board i::after { top: 55%; width: 42%; }
+.mini-board .a { --k: #fff; }
+.mini-board .a::before { top: 42%; left: 22%; width: 56%; height: 14%; background: var(--paper-ink); }
+.mini-board .a::after { display: none; }
+.mini-board .p { --k: #fbd3e4; } .mini-board .y { --k: #fdf1bf; } .mini-board .o { --k: #fddccb; }
+.mini-board .b { --k: #cfeefb; } .mini-board .g { --k: #d6f3d0; } .mini-board .l { --k: #e4defa; }
+.cleanup-arrow { flex: none; width: 4.4cqw; height: 4.4cqw; margin: 0 2.4cqw; /* not gap: cqw on the container itself resolves against the viewport */ color: var(--ink); opacity: 0.6; }
 .feature-body { padding: 16px 20px 18px; display: grid; gap: 4px; }
 .feature-body p { color: var(--muted); }
 
